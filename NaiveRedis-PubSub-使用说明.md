@@ -107,7 +107,7 @@ log4j.appender.REDIS_SUBSCRIBER_SLOW_CONSUME_LOG.layout.ConversionPattern=%d{ISO
 ## Redis 消息订阅
 ### channel 消息订阅者
 ```java
-    private class RedisChannelSubscribe implements NaiveRedisChannelSubscriber {
+    public class RedisChannelSubscribe implements NaiveRedisChannelSubscriber {
 
         @Override
         public List<String> getChannelList() {
@@ -125,7 +125,7 @@ log4j.appender.REDIS_SUBSCRIBER_SLOW_CONSUME_LOG.layout.ConversionPattern=%d{ISO
 
 ### pattern 消息订阅者
 ```java
-    private static class SimplePatternSubscribe implements NaiveRedisPatternSubscriber {
+    public class SimplePatternSubscribe implements NaiveRedisPatternSubscriber {
     
         @Override
         public List<String> getPatternList() {
