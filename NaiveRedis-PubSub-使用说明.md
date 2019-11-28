@@ -140,3 +140,29 @@ log4j.appender.REDIS_SUBSCRIBER_SLOW_CONSUME_LOG.layout.ConversionPattern=%d{ISO
         }
     }
 ```
+
+# Falcon 上报数据项说明（上报周期：30秒）
+## 发布 Redis 消息错误数据项
+ * naiveredis_publisher_publish_error/module=naiveredis &nbsp;&nbsp;&nbsp;&nbsp; 30 秒内发生的消息发布失败次数
+ * naiveredis_publisher_no_client/module=naiveredis &nbsp;&nbsp;&nbsp;&nbsp; 30 秒内发生的消息订阅者数量为 0 的次数
+
+## 发布 Redis 消息执行数据项
+ * naiveredis_publisher_count/module=naiveredis &nbsp;&nbsp;&nbsp;&nbsp; 30 秒内发布消息总数
+ * naiveredis_publisher_tps/module=naiveredis &nbsp;&nbsp;&nbsp;&nbsp; 30 秒内每秒平均发布消息数量
+ * naiveredis_publisher_peak_tps/module=naiveredis &nbsp;&nbsp;&nbsp;&nbsp; 30 秒内每秒最大发布消息数量
+ * naiveredis_publisher_avg_exec_time/module=naiveredis &nbsp;&nbsp;&nbsp;&nbsp; 30 秒内发布单条消息平均执行时间
+ * naiveredis_publisher_max_exec_time/module=naiveredis &nbsp;&nbsp;&nbsp;&nbsp; 30 秒内发布单条消息最大执行时间
+
+## 订阅 Redis 消息错误数据项
+ * naiveredis_subscriber_decode_error/module=naiveredis &nbsp;&nbsp;&nbsp;&nbsp; 30 秒内发生的消息解码失败次数
+ * naiveredis_subscriber_consume_error/module=naiveredis &nbsp;&nbsp;&nbsp;&nbsp; 30 秒内发生的消息消费失败次数
+ * naiveredis_subscriber_unexpected_error/module=naiveredis &nbsp;&nbsp;&nbsp;&nbsp; 30 秒内订阅期间发生的预期外异常次数
+ * naiveredis_subscriber_slow_consumption/module=naiveredis &nbsp;&nbsp;&nbsp;&nbsp; 30 秒内发生的单个 Redis 消息订阅者消费信息过慢次数
+ 
+## 订阅 Redis 消息执行数据项
+ * naiveredis_subscriber_count/module=naiveredis &nbsp;&nbsp;&nbsp;&nbsp; 30 秒内消费消息总数
+ * naiveredis_subscriber_tps/module=naiveredis &nbsp;&nbsp;&nbsp;&nbsp; 30 秒内每秒平均消费消息数量
+ * naiveredis_subscriber_peak_tps/module=naiveredis &nbsp;&nbsp;&nbsp;&nbsp; 30 秒内每秒最大消费消息数量
+ * naiveredis_subscriber_avg_exec_time/module=naiveredis &nbsp;&nbsp;&nbsp;&nbsp; 30 秒内单条消息消费平均执行时间
+ * naiveredis_subscriber_max_exec_time/module=naiveredis &nbsp;&nbsp;&nbsp;&nbsp; 30 秒内单条消息消费最大执行时间
+ 
