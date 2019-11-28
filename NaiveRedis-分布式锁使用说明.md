@@ -84,8 +84,10 @@ log4j.appender.NAIVEREDIS_DISTRIBUTED_LOCK_LOG.layout.ConversionPattern=%d{ISO86
             } catch (RedisDistributedLockException ex) {
                 // 获取分布式锁出现异常，比如 Redis 当前不可服务
                 throw ex;
+            } finally{
+                // 释放分布式锁
+                distributedLock.unlock(lockInfo);    
             }
-            distributedLock.unlock(lockInfo);
         }
     }
 ```
